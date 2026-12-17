@@ -1,0 +1,54 @@
+{
+  "name": "blikk-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only MCP server for the Blikk public API, for ChatGPT and Claude. Runs on Cloudflare Workers or locally over stdio.",
+  "type": "module",
+  "bin": {
+    "blikk-mcp-server": "dist/stdio.js"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "build": "tsc -p tsconfig.node.json",
+    "start": "node dist/stdio.js",
+    "smoke": "npm run build && tsx scripts/smoke.ts",
+    "mock": "tsx scripts/mock-blikk.ts"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.175.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BLIKK_APP_ID": {
+        "description": "The **Application ID** of the API application you created in Blikk under *Integrations \u2192 API applications* (read permissions only)."
+      },
+      "BLIKK_APP_SECRET": {
+        "description": "The **secret** of that Blikk API application. It is stored encrypted and cannot be read back."
+      },
+      "ACCESS_CODE": {
+        "description": "A code of **at least 12 characters** that your colleagues type once when they connect ChatGPT or Claude. Make it long and random, and share it only inside the company."
+      },
+      "OAUTH_KV": {
+        "description": "Stores sign-ins for ChatGPT and Claude. Created automatically."
+      },
+      "BLIKK_API_BASE_URL": {
+        "description": "Leave as `https://publicapi.blikk.com`."
+      }
+    }
+  }
+}

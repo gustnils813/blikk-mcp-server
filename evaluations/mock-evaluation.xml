@@ -1,0 +1,50 @@
+<!--
+  Evaluation questions for the Blikk MCP server, answered against the mock API
+  (scripts/mock-blikk.ts). Each needs several tool calls; answers were verified
+  by calling the tools. Run with the mcp-builder evaluation script, e.g.:
+    python evaluation.py evaluations/mock-evaluation.xml -t stdio -c node -a dist/stdio.js \
+      -e BLIKK_API_BASE_URL=http://127.0.0.1:8790 BLIKK_APP_ID=test BLIKK_APP_SECRET=secret
+  For a real Blikk account, write a new set from that company's (stable, historical) data.
+-->
+<evaluation>
+  <qa_pair>
+    <question>How many hours did Erik Johansson report on the "Stambyte Storgatan 12" project during November 2026? Answer with the number only.</question>
+    <answer>168</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>One customer has invoiceable hours from November 2026 that have not been invoiced yet. What is that customer's name?</question>
+    <answer>Lars Berg</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the invoice number of the invoice sent to the customer of project 1042?</question>
+    <answer>2026118</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In total, how many hours of the activity "Rivning" have been reported on project 1042? Answer with the number only.</question>
+    <answer>37.5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Who is the project manager of the project whose customer is Lars Berg?</question>
+    <answer>Erik Johansson</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the value in SEK of the offer linked to the sales opportunity "Ekgatan badrum"? Answer with the number only.</question>
+    <answer>245000</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many meters of 110 mm drain pipe (avloppsrör) have been reported as material on the Storgatan stambyte project? Answer with the number only.</question>
+    <answer>24</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the email address of the contact person at the customer Brf Solgläntan?</question>
+    <answer>maria@example.se</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many hours did Sara Nilsson report on "Köksrenovering Björkvägen" between 1 and 11 December 2026? Answer with the number only.</question>
+    <answer>37.5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many hours did the administrator Anna Lindqvist report on project 1042 in November 2026, and how many of them were invoiceable? Answer as "total/invoiceable", e.g. 10/5.</question>
+    <answer>8/0</answer>
+  </qa_pair>
+</evaluation>

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blikk-mcp-server",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public: required for OAuth Client ID Metadata Documents (used by ChatGPT and Claude)
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Stores OAuth clients, grants and tokens (hashed). Created automatically on deploy.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "vars": {
+    "BLIKK_API_BASE_URL": "https://publicapi.blikk.com"
+  }
+  // Secrets (set in the Cloudflare dashboard or with `wrangler secret put`):
+  //   BLIKK_APP_ID, BLIKK_APP_SECRET, ACCESS_CODE
+}

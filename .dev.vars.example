@@ -1,0 +1,6 @@
+# Application ID of the Blikk API application (Blikk > Integrations > API applications)
+BLIKK_APP_ID=
+# Secret of the Blikk API application
+BLIKK_APP_SECRET=
+# Code (12+ characters) that colleagues type once when they connect ChatGPT or Claude
+ACCESS_CODE=
