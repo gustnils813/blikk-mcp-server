@@ -6,7 +6,7 @@
  *   BLIKK_API_BASE_URL=http://127.0.0.1:8790 BLIKK_APP_ID=test BLIKK_APP_SECRET=secret ...
  *
  * Behaviour worth testing:
- * - POST /v1/Auth/Token checks Basic test:secret
+ * - POST /v1/Auth/Token checks Basic test:secret (wrong credentials -> 400, like real Blikk)
  * - the first GET /v1/Admin/Users answers 429 once (rate-limit retry)
  * - /v1/Core/SupplierInvoices answers 403 with permissionsRequired (missing permission)
  * - every request is logged to stderr with its query string
@@ -156,7 +156,8 @@ function handle(req: IncomingMessage, res: ServerResponse) {
 
   if (req.method === "POST" && path === "/v1/auth/token") {
     const expected = `Basic ${Buffer.from(`${APP_ID}:${APP_SECRET}`).toString("base64")}`;
-    if (req.headers.authorization !== expected) return send(res, 401, { message: "Invalid credentials" });
+    // Real Blikk answers missing or wrong credentials here with 400, not 401
+    if (req.headers.authorization !== expected) return send(res, 400, { message: "Invalid authentication scheme and/or value." });
     const expires = new Date(Date.now() + 3600_000).toISOString().replace("T", " ").slice(0, 19) + " +00:00";
     return send(res, 200, { objectName: "auth.token", accessToken: TOKEN, expires });
   }

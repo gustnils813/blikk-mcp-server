@@ -191,7 +191,17 @@ export class BlikkClient {
     } catch (error) {
       throw this.networkError(error);
     }
-    if (!response.ok) throw await toApiError(response);
+    if (!response.ok) {
+      // Real Blikk answers wrong or malformed credentials on the token endpoint with
+      // 400 "Invalid authentication scheme and/or value." rather than 401.
+      if (response.status === 400 || response.status === 401) {
+        throw new BlikkApiError(
+          401,
+          "Blikk rejected the API credentials when signing in. The BLIKK_APP_ID / BLIKK_APP_SECRET secrets are wrong (check for extra spaces or a mixed-up ID and secret) or the API application was removed. An administrator needs to update the secrets in Cloudflare."
+        );
+      }
+      throw await toApiError(response);
+    }
 
     const body = await readJson(response);
     const token = typeof body.accessToken === "string" ? body.accessToken : "";
