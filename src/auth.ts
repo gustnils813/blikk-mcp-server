@@ -111,7 +111,16 @@ ${details.redirectIsLoopback ? '<p class="warn">This sends access to an app on y
     <button class="primary" name="decision" value="approve">Allow</button>
     <button class="secondary" name="decision" value="deny">Deny</button>
   </div>
-</form>`,
+</form>
+<script>
+  // A second submit (double click, or Enter then click) would arrive after the first has used up
+  // the sign-in and show "not started in this browser" over the successful one.
+  document.querySelector("form").addEventListener("submit", (event) => {
+    const form = event.currentTarget;
+    if (form.dataset.sent) return event.preventDefault();
+    form.dataset.sent = "1";
+  });
+</script>`,
     200,
     headers
   );
@@ -206,7 +215,14 @@ export const authHandler: ExportedHandler<Env> = {
         const message = error instanceof AuthorizationError ? error.description : "This app could not be verified.";
         return page(
           "Could not connect",
-          `<h1>Could not connect</h1><p class="error">${escape(message || "The sign-in request was not valid.")}</p><p>The page may have expired or been opened in another browser. Start connecting again from ChatGPT or Claude.</p>`,
+          `<h1>Could not connect</h1><p class="error">${escape(message || "The sign-in request was not valid.")}</p>
+<p>To try again:</p>
+<ol>
+  <li>Close this window.</li>
+  <li>In ChatGPT or Claude, click <strong>Connect</strong> on the Blikk connector again.</li>
+  <li>Type the access code and click <strong>Allow</strong> once, within 10 minutes.</li>
+</ol>
+<p class="muted">This page appears when the sign-in page was opened more than 10 minutes ago, Allow was clicked twice, or the page was finished in a different browser or window than it was opened in. If it keeps happening in the ChatGPT desktop app, connect from chatgpt.com in a normal browser instead.</p>`,
           400
         );
       }
